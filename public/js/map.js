@@ -19,9 +19,9 @@ window.initCaterTrackMap = function () {
       contact: '+57 313 2416739'
     },
     'Barranquilla': {
-      coords: [10.9685, -74.7813],
-      image: 'assets/images/sucursales/barranquilla.webp',
-      address: 'Por definir, Barranquilla, Atlántico',
+      coords: [10.996145, -74.782592],
+      image: 'assets/images/sucursales/barranquilla.jpeg',
+      address: 'Av. Murillo #46-193, Nte. Centro Historico, Barranquilla, Atlántico',
       hours: 'Lunes a viernes 8:00 a 17:00 Sábados 8:30 a 12:30',
       contact: '+57 313 2416739'
     },
