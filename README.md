@@ -2,10 +2,12 @@
 
 Un solo proyecto [Astro](https://astro.build) y un solo dominio (`catertracksas.co`) para todo el sitio de CaterTrack. Ya no hay landing y catálogo como dos proyectos separados: **todo vive dentro de este repositorio y se construye con un único `npm run build`.**
 
-- **Landing page** (`public/index.html`, `public/css/`, `public/js/`, `public/assets/`): Inicio, Novedades, Sucursales, Distribuciones, Nosotros, Contacto. HTML5 semántico, Bootstrap 5, AOS, JavaScript ES6.
-- **Repuestos / catálogo** (`src/`): páginas de categoría, subcategoría y producto generadas por Astro a partir de `src/data/catalogo.js` (ver `GUIA-PRODUCTOS-MANUALES.md` para cómo agregar productos). Se publican en la **raíz del mismo dominio** (`catertracksas.co/tren-de-rodaje/`, `catertracksas.co/ajuste/`, etc.).
+- **Páginas** (`src/pages/`): la portada (`index.astro`), la búsqueda y las páginas de categoría, subcategoría y producto las genera Astro.
+- **Catálogo** (`src/data/`): las categorías viven en `categorias.js`; los productos están separados por categoría en `productos/`. `catalogo.js` reúne y reexporta esos datos para las páginas y el sitemap. Consulta `GUIA-PRODUCTOS-MANUALES.md` para agregar productos.
+- **Componentes** (`src/components/`, `src/layouts/`): piezas compartidas como la estructura del catálogo, filtros y tarjetas de producto.
+- **Recursos estáticos** (`public/`): CSS, JavaScript, imágenes, PDFs, videos, `robots.txt`, `sitemap.xml`, `CNAME` y el archivo de verificación de Google.
 
-Todo lo que está dentro de `public/` (landing, CSS, JS, imágenes, `robots.txt`, `sitemap.xml`, `CNAME`, el archivo de verificación de Google) es copiado tal cual a `dist/` en cada build — es la convención estándar de Astro para archivos estáticos. Por eso ya no hace falta ni un paso manual de "combinar" landing y catálogo: el build de Astro produce el sitio completo en `dist/`.
+Astro construye todas las páginas y copia los recursos de `public/` a `dist/`. Así la landing y el catálogo salen del mismo build y se publican juntos en la raíz del dominio (`catertracksas.co/tren-de-rodaje/`, `catertracksas.co/ajuste/`, etc.). Los archivos descargables, como PDFs, deben guardarse dentro de `public/`.
 
 Los botones "Buscar repuesto" de la landing page enlazan directamente a las rutas del catálogo.
 
@@ -18,13 +20,15 @@ npm run build    # genera el sitio completo (landing + catálogo) en dist/
 npm run preview  # previsualiza el build de producción
 ```
 
-Para agregar o editar productos y categorías, edita `src/data/catalogo.js` (ver `GUIA-PRODUCTOS-MANUALES.md`). Después de agregar productos, regenera `sitemap.xml` con:
+Para agregar o editar productos y categorías, edita los archivos de `src/data/` (ver `GUIA-PRODUCTOS-MANUALES.md`). Después de agregar productos, puedes regenerar `sitemap.xml` con:
 
 ```bash
 npm run sitemap
 ```
 
-Para editar la landing page, edita directamente los archivos dentro de `public/` (`index.html`, `css/`, `js/`, `assets/`).
+Para editar el contenido de la landing, cambia `src/pages/index.astro`; para sus estilos, interacciones e imágenes, usa los archivos correspondientes de `public/css/`, `public/js/` y `public/assets/`.
+
+Los catálogos PDF se guardan en `public/assets/pdf/`. Los botones de la landing abren en el visor los catálogos disponibles (rodaje, IPD, KMP y BYG); las demás categorías conservan el PDF de aviso de próxima publicación.
 
 ## Cómo publicar
 

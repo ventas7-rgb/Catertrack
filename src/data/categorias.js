@@ -20,6 +20,7 @@ export const categorias = [
   {
     slug: 'repuestos-motor',
     nombre: 'Partes de motor',
+    buscarPor: 'motor',
     subcategorias: [
       { slug: 'culata', nombre: 'Culata' },
       { slug: 'valvulas', nombre: 'Válvulas' },

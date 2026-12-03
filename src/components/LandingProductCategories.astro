@@ -1,0 +1,197 @@
+---
+import { base } from '../utils/base';
+
+interface CategoryCard {
+  image: string;
+  alt: string;
+  headings: string[];
+  description: string;
+  pdf: string;
+  category: string;
+  delay: number;
+  brand: string;
+  filterCategory: string;
+  pdfLabel?: string;
+}
+
+const cards: CategoryCard[] = [
+  {
+    image: 'tren-de-rodaje.webp',
+    alt: 'Tren de rodaje - Vematrack',
+    headings: ['Tren de rodaje - Vematrack'],
+    description: 'Para Excavadoras y Bulldozer de 12 a 45 Toneladas.',
+    pdf: 'rodaje.pdf',
+    category: 'tren-de-rodaje',
+    delay: 100,
+    brand: 'caterpillar',
+    filterCategory: 'herramientas',
+  },
+  {
+    image: 'repuestos-de-motor-ipd.webp',
+    alt: 'Repuestos de motor',
+    headings: ['Repuestos Motores Caterpillar y Cummins'],
+    description: 'Soluciones de alto desempeño para mantenimiento y recuperación de potencia.',
+    pdf: 'ipd.pdf',
+    category: 'repuestos-motor',
+    delay: 200,
+    brand: 'komatsu',
+    filterCategory: 'motor',
+    pdfLabel: 'Abrir catálogo IPD',
+  },
+  {
+    image: 'repuestos-de-motor-kmp.webp',
+    alt: 'Repuestos de motor',
+    headings: ['Repuestos Motores Komatsu y John Deere'],
+    description: 'Soluciones de alto desempeño para mantenimiento y recuperación de potencia.',
+    pdf: 'kmp.pdf',
+    category: 'repuestos-motor',
+    delay: 200,
+    brand: 'komatsu',
+    filterCategory: 'motor',
+    pdfLabel: 'Abrir catálogo KMP',
+  },
+  {
+    image: 'herramientas-de-corte.webp',
+    alt: 'Tren de rodaje',
+    headings: ['Herramientas de Corte', 'BYG Y VEMATRACK'],
+    description: 'Cuchillas, Cantoneras, Dientes y Bases.',
+    pdf: 'byg.pdf',
+    category: 'herramientas-de-corte',
+    delay: 300,
+    brand: 'caterpillar',
+    filterCategory: 'rodaje',
+  },
+  {
+    image: 'inyeccion.webp',
+    alt: 'Inyeccion',
+    headings: ['Inyeccion'],
+    description: 'Inyectores y Bombas de Inyección.',
+    pdf: 'soon.pdf',
+    category: 'inyeccion',
+    delay: 500,
+    brand: 'caterpillar',
+    filterCategory: 'lubricacion',
+  },
+  {
+    image: 'tren-de-fuerza.webp',
+    alt: 'Tren de Fuerza',
+    headings: ['Tren de Fuerza'],
+    description: 'Cadenas Tandem, Engranajes y Componentes de Transmisión.',
+    pdf: 'soon.pdf',
+    category: 'tren-de-fuerza',
+    delay: 500,
+    brand: 'caterpillar',
+    filterCategory: 'lubricacion',
+  },
+  {
+    image: 'partes-hidraulicas.webp',
+    alt: 'Partes Hidraulicas',
+    headings: ['Partes Hidraulicas'],
+    description: 'Cartuchos Hidraulicops, Bombas Hidrauliacas, Mangueras.',
+    pdf: 'soon.pdf',
+    category: 'partes-hidraulicas',
+    delay: 500,
+    brand: 'caterpillar',
+    filterCategory: 'lubricacion',
+  },
+  {
+    image: 'herramientas-de-ajuste.webp',
+    alt: 'Herramientas de Ajuste',
+    headings: ['Ajuste Tornillos y Bujes'],
+    description: 'Strips, Tornillos, Bujes.',
+    pdf: 'soon.pdf',
+    category: 'ajuste',
+    delay: 500,
+    brand: 'caterpillar',
+    filterCategory: 'lubricacion',
+  },
+  {
+    image: 'filtros-y-lubricantes.webp',
+    alt: 'Filtros y Lubricantes',
+    headings: ['Aceites, Filtros y Lubricantes'],
+    description: 'Filtros, Aceites, Lubricantes.',
+    pdf: 'soon.pdf',
+    category: 'lubricantes',
+    delay: 500,
+    brand: 'caterpillar',
+    filterCategory: 'lubricacion',
+  },
+  {
+    image: 'monitores-y-arranques.webp',
+    alt: 'Monitores y Arranques',
+    headings: ['Monitores, Computadores y Partes electricas'],
+    description: 'Monitores, Computadores, Partes eléctricas.',
+    pdf: 'soon.pdf',
+    category: 'monitores',
+    delay: 500,
+    brand: 'caterpillar',
+    filterCategory: 'lubricacion',
+  },
+  {
+    image: 'llantas-otr.webp',
+    alt: 'LLantas y neumáticos',
+    headings: ['LLantas y neumáticos'],
+    description: 'LLantas y neumáticos para maquinaria pesada.',
+    pdf: 'soon.pdf',
+    category: 'llantas',
+    delay: 500,
+    brand: 'caterpillar',
+    filterCategory: 'lubricacion',
+  },
+  {
+    image: 'miscelaneo.webp',
+    alt: 'Repuestos generales',
+    headings: ['Miscelaneos'],
+    description: 'Turbos, bomba de agua y aceite, fancluth, terminales y manometros.',
+    pdf: 'soon.pdf',
+    category: 'miscelaneos',
+    delay: 500,
+    brand: 'caterpillar',
+    filterCategory: 'lubricacion',
+  },
+];
+---
+
+<section class="products section section--alt" id="productos">
+  <div class="container">
+    <div class="section__heading" data-aos="fade-up">
+      <p class="section__eyebrow">Nuestros productos</p>
+      <h2>Soluciones para cada necesidad</h2>
+    </div>
+    <div class="row g-4">
+      {cards.map((card) => (
+        <article
+          class="col-md-6 col-lg-4"
+          data-aos="fade-up"
+          data-aos-delay={card.delay}
+          data-card
+          data-brand={card.brand}
+          data-category={card.filterCategory}
+          data-availability="disponible"
+        >
+          <div class="product-card">
+            <img src={`${base}assets/images/categorias/${card.image}`} alt={card.alt} loading="lazy" />
+            <div class="product-card__body">
+              {card.headings.map((heading) => <h3>{heading}</h3>)}
+              <p class="product-card__reference">Alta Disponibilidad</p>
+              <p>{card.description}</p>
+              <div class="product-card__actions">
+                <a
+                  href="#"
+                  class="btn btn-outline-primary product-card__action"
+                  onclick={`abrirPDF('${base}assets/pdf/${card.pdf}'); return false;`}
+                  aria-label={card.pdfLabel}
+                >
+                  catálogo
+                </a>
+                <a href={`${base}${card.category}/`} class="btn btn-warning product-card__action">
+                  Buscar repuesto
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

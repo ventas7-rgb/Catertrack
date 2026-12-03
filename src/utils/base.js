@@ -7,7 +7,6 @@ export const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 
-// `public/index.html` (la landing page) vive dentro de este mismo proyecto
-// Astro, así que tanto en desarrollo (`astro dev`) como en producción se
-// sirve en la raíz del sitio. No apuntar nunca a un servidor externo aquí.
+// `src/pages/index.astro` (la landing page) forma parte del mismo sitio
+// Astro y se sirve en su raíz en desarrollo y producción.
 export const landingBase = '/';

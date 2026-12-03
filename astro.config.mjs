@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// Todo el sitio (landing page + catálogo) vive en un solo dominio y un solo
+// La landing y el catálogo comparten dominio y base de rutas.
 export default defineConfig({
   site: 'https://catertracksas.co',
   base: '/',

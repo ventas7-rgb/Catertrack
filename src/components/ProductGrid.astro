@@ -1,0 +1,89 @@
+---
+import { base } from '../utils/base';
+
+interface Product {
+  slug: string;
+  nombre: string;
+  marca: string;
+  marcasEquipo?: string[];
+  referencia?: string;
+  aplicaciones?: string[];
+  descripcion: string;
+  foto?: string;
+  disponibilidad?: string | number | null;
+  categoria: string;
+  subcategoria: string;
+}
+
+interface Props {
+  items: Product[];
+  categoria: string;
+}
+
+const { items, categoria } = Astro.props;
+const pageSize = 24;
+const catalogItems = items.map((product) => ({
+  slug: product.slug,
+  nombre: product.nombre,
+  marca: product.marca,
+  marcasEquipo: product.marcasEquipo || [],
+  referencia: product.referencia || '',
+  aplicaciones: product.aplicaciones || [],
+  descripcion: product.descripcion,
+  foto: product.foto || '',
+  disponibilidad: product.disponibilidad ?? null,
+  categoria: product.categoria,
+  subcategoria: product.subcategoria,
+}));
+---
+
+<div id="product-grid" class="product-grid" data-base={base} data-page-size={pageSize}>
+  {items.slice(0, pageSize).map((product) => (
+    <article class="product-card" data-slug={product.slug}>
+      <a
+        class="product-card__cover-link"
+        href={`${base}${categoria}/${product.subcategoria}/${product.slug}`}
+        aria-label={`Ver detalles de ${product.nombre}`}
+      ></a>
+      <div class="product-card__visual">
+        <img src={product.foto || `${base}assets/images/products/placeholder.webp`} alt={product.nombre} loading="lazy" />
+      </div>
+      <div class="product-card__content">
+        <span class="product-card__category">{product.subcategoria}</span>
+        <span class="product-card__availability"><strong>Disponibilidad:</strong> {product.disponibilidad ?? 'Por confirmar'}</span>
+        <h3>{product.nombre}</h3>
+        <dl class="product-card__details">
+          <div><dt>Marca</dt><dd>{product.marca}</dd></div>
+          {(product.marcasEquipo || []).length > 0 && (
+            <div><dt>Marca de equipo</dt><dd>{product.marcasEquipo.join(', ')}</dd></div>
+          )}
+          <div><dt>Referencia</dt><dd>{product.referencia || 'Por confirmar'}</dd></div>
+          <div><dt>Aplicación</dt><dd>{(product.aplicaciones || []).join(', ') || 'Por confirmar'}</dd></div>
+        </dl>
+        <p class="product-card__description">{product.descripcion}</p>
+        <a
+          class="product-card__cta"
+          href={`https://wa.me/573132416739?text=${encodeURIComponent(`Hola CaterTrack, quiero cotizar ${product.nombre}`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Solicitar cotización
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </article>
+  ))}
+</div>
+{items.length > pageSize && (
+  <button type="button" id="load-more-btn" class="catalog-load-more">
+    Cargar más productos
+  </button>
+)}
+<noscript>
+  <p class="catalog-noscript">Activa JavaScript para ver el catálogo completo y buscar por máquina o referencia, o contáctanos por WhatsApp.</p>
+</noscript>
+
+<script define:vars={{ catalogItems }} is:inline>
+  window.__catalogItems = catalogItems;
+</script>
+<script is:inline src={`${base}js/machine-filter.js`}></script>
