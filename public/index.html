@@ -1,7 +1,3 @@
----
-import LandingProductCategories from '../components/LandingProductCategories.astro';
----
-
 <!DOCTYPE html>
 <html lang="es">
   <head>
@@ -184,6 +180,8 @@ import LandingProductCategories from '../components/LandingProductCategories.ast
     </a>
 
 </div>
+      </div>
+    </header>
 
     <header class="header" id="top">
       <div class="container">
@@ -441,9 +439,9 @@ import LandingProductCategories from '../components/LandingProductCategories.ast
               <div class="col-12 d-flex justify-content-center" data-aos="fade-right">
                 <div id="map" class="map-container map-container--compact" role="region" aria-label="Mapa de sucursales"></div>
               </div>
-              <p class="section__subtitle">
+              <P class="section__subtitle">
                 Haz clic en una ciudad para ver su ubicación
-              </p>
+              </P>
                <p class="section__eyebrow" aria-label="Sucursales disponibles">
                 <button class="branch-city-link" type="button" data-city="Bogotá">Bogotá</button>
                 <button class="branch-city-link" type="button" data-city="Medellín">Medellín</button>
@@ -510,7 +508,7 @@ import LandingProductCategories from '../components/LandingProductCategories.ast
               Somos una compañía consolidada como referente en el suministro de partes y repuestos para los sectores de construcción, minería, hidrocarburos, agricultura, marítimo y energético.
               Contamos con un equipo humano de más de 100 profesionales, comprometidos en brindarle un servicio de excelencia en cada etapa del proceso. Adicionalmente, nuestra amplia red de sucursales a lo largo de todo el territorio colombiano nos permite garantizarle disponibilidad inmediata, sin importar en qué rincón del país se encuentre.
               Hoy en día, somos uno de los grupos empresariales más grandes de Colombia en partes para repuestos y seguimos trabajando con firmeza para seguir creciendo y aportando al desarrollo del país.
-              </p>
+              <p>
             </div>
           </div>
           <div class="row g-4 mt-4">
@@ -542,7 +540,184 @@ import LandingProductCategories from '../components/LandingProductCategories.ast
         </div>
       </section>
 
-      <LandingProductCategories />
+      <section class="products section section--alt" id="productos">
+        <div class="container">
+          <div class="section__heading" data-aos="fade-up">
+            <p class="section__eyebrow">Nuestros productos</p>
+            <h2>Soluciones para cada necesidad</h2>
+          </div>
+          <div class="row g-4">
+
+            <article class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100" data-card data-brand="caterpillar" data-category="herramientas" data-availability="disponible">
+              <div class="product-card">
+                <img src="assets/images/categorias/tren-de-rodaje.webp" alt="Tren de rodaje - Vematrack" loading="lazy" />
+                <div class="product-card__body">
+                  <h3>Tren de rodaje - Vematrack</h3>
+                  <p class="product-card__reference">Alta Disponibilidad</p>
+                  <p>Para Excavadoras y Bulldozer de 12 a 45 Toneladas.</p>
+                  <div class="product-card__actions">
+                    <a href="#" class="btn btn-outline-primary product-card__action" onclick="abrirPDF('assets/pdf/rodaje.pdf'); return false;">catálogo</a>
+                    <a href="/tren-de-rodaje/" class="btn btn-warning product-card__action">Buscar repuesto</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200" data-card data-brand="komatsu" data-category="motor" data-availability="disponible">
+              <div class="product-card">
+                <img src="assets/images/categorias/repuestos-de-motor-ipd.webp" alt="Repuestos de motor" loading="lazy" />
+                <div class="product-card__body">
+                  <h3>Repuestos Motores Caterpillar y Cummins</h3>
+                  <p class="product-card__reference">Alta Disponibilidad</p>
+                  <p>Soluciones de alto desempeño para mantenimiento y recuperación de potencia.</p>
+                  <div class="product-card__actions">
+                  <a href="#" class="btn btn-outline-primary product-card__action" onclick="abrirPDF('assets/pdf/ipd.pdf'); return false;" aria-label="Abrir catálogo IPD">catálogo</a>
+                  <a href="/repuestos-motor/" class="btn btn-warning product-card__action">Buscar repuesto</a>
+                  </div>
+                </div>
+             </article>
+              <article class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200" data-card data-brand="komatsu" data-category="motor" data-availability="disponible">
+              <div class="product-card">
+                <img src="assets/images/categorias/repuestos-de-motor-kmp.webp" alt="Repuestos de motor" loading="lazy" />
+                <div class="product-card__body">
+                  <h3>Repuestos Motores Komatsu y John Deere</h3>
+                  <p class="product-card__reference">Alta Disponibilidad</p>
+                  <p>Soluciones de alto desempeño para mantenimiento y recuperación de potencia.</p>
+                  <div class="product-card__actions">
+                    <a href="#" class="btn btn-outline-primary product-card__action" onclick="abrirPDF('assets/pdf/kmp.pdf'); return false;" aria-label="Abrir catálogo KMP">catálogo</a>
+                    <a href="/repuestos-motor/" class="btn btn-warning product-card__action">Buscar repuesto</a>
+                  </div>
+                </div>
+              </article>
+            <article class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300" data-card data-brand="caterpillar" data-category="rodaje" data-availability="disponible">
+              <div class="product-card">
+                <img src="assets/images/categorias/herramientas-de-corte.webp" alt="Tren de rodaje" loading="lazy" />
+                <div class="product-card__body">
+                  <h3>Herramientas de Corte</h3>
+                  <h3>BYG Y VEMATRACK</h3>
+                  <p class="product-card__reference">Alta Disponibilidad</p>
+                  <p>Cuchillas, Cantoneras, Dientes y Bases.</p>
+                  <div class="product-card__actions">
+                    <a href="#" class="btn btn-outline-primary product-card__action" onclick="abrirPDF('assets/pdf/byg.pdf'); return false;">catálogo</a>
+                    <a href="/herramientas-de-corte/" class="btn btn-warning product-card__action">Buscar repuesto</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500" data-card data-brand="caterpillar" data-category="lubricacion" data-availability="disponible">
+              <div class="product-card">
+                <img src="assets/images/categorias/inyeccion.webp" alt="Inyeccion" loading="lazy" />
+                <div class="product-card__body">
+                  <h3>Inyeccion</h3>
+                  <p class="product-card__reference">Alta Disponibilidad</p>
+                  <p>Inyectores y Bombas de Inyección.</p>
+                  <div class="product-card__actions">
+                    <a href="#" class="btn btn-outline-primary product-card__action" onclick="abrirPDF('assets/pdf/soon.pdf'); return false;">catálogo</a>
+                    <a href="/inyeccion/" class="btn btn-warning product-card__action">Buscar repuesto</a>
+                  </div>
+                </div>
+              </div>
+              </article>
+              <article class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500" data-card data-brand="caterpillar" data-category="lubricacion" data-availability="disponible">
+              <div class="product-card">
+                <img src="assets/images/categorias/tren-de-fuerza.webp" alt="Tren de Fuerza" loading="lazy" />
+                <div class="product-card__body">
+                  <h3>Tren de Fuerza</h3>
+                  <p class="product-card__reference">Alta Disponibilidad</p>
+                  <p>Cadenas Tandem, Engranajes y Componentes de Transmisión.</p>
+                  <div class="product-card__actions">
+                    <a href="#" class="btn btn-outline-primary product-card__action" onclick="abrirPDF('assets/pdf/soon.pdf'); return false;">catálogo</a>
+                    <a href="/tren-de-fuerza/" class="btn btn-warning product-card__action">Buscar repuesto</a>
+                  </div>
+                </div>
+              </div>
+              </article>
+              <article class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500" data-card data-brand="caterpillar" data-category="lubricacion" data-availability="disponible">
+              <div class="product-card">
+                <img src="assets/images/categorias/partes-hidraulicas.webp" alt="Partes Hidraulicas" loading="lazy" />
+                <div class="product-card__body">
+                  <h3>Partes Hidraulicas</h3>
+                  <p class="product-card__reference">Alta Disponibilidad</p>
+                  <p>Cartuchos Hidraulicops, Bombas Hidrauliacas, Mangueras.</p>
+                  <div class="product-card__actions">
+                    <a href="#" class="btn btn-outline-primary product-card__action" onclick="abrirPDF('assets/pdf/soon.pdf'); return false;">catálogo</a>
+                    <a href="/partes-hidraulicas/" class="btn btn-warning product-card__action">Buscar repuesto</a>
+                  </div>
+                </div>
+              </div>
+              </article>
+              <article class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500" data-card data-brand="caterpillar" data-category="lubricacion" data-availability="disponible">
+              <div class="product-card">
+                <img src="assets/images/categorias/herramientas-de-ajuste.webp" alt="Herramientas de Ajuste" loading="lazy" />
+                <div class="product-card__body">
+                  <h3>Ajuste Tornillos y Bujes</h3>
+                  <p class="product-card__reference">Alta Disponibilidad</p>
+                  <p>Strips, Tornillos, Bujes.</p>
+                  <div class="product-card__actions">
+                    <a href="#" class="btn btn-outline-primary product-card__action" onclick="abrirPDF('assets/pdf/soon.pdf'); return false;">catálogo</a>
+                    <a href="/ajuste/" class="btn btn-warning product-card__action">Buscar repuesto</a>
+                  </div>
+                </div>
+              </div>
+              </article>
+              <article class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500" data-card data-brand="caterpillar" data-category="lubricacion" data-availability="disponible">
+              <div class="product-card">
+                <img src="assets/images/categorias/filtros-y-lubricantes.webp" alt="Filtros y Lubricantes" loading="lazy" />
+                <div class="product-card__body">
+                  <h3>Aceites, Filtros y Lubricantes</h3>
+                  <p class="product-card__reference">Alta Disponibilidad</p>
+                  <p>Filtros, Aceites, Lubricantes.</p>
+                  <div class="product-card__actions">
+                    <a href="#" class="btn btn-outline-primary product-card__action" onclick="abrirPDF('assets/pdf/soon.pdf'); return false;">catálogo</a>
+                    <a href="/lubricantes/" class="btn btn-warning product-card__action">Buscar repuesto</a>
+                  </div>
+                </div>
+              </div>
+              </article>
+              <article class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500" data-card data-brand="caterpillar" data-category="lubricacion" data-availability="disponible">
+              <div class="product-card">
+                <img src="assets/images/categorias/monitores-y-arranques.webp" alt="Monitores y Arranques" loading="lazy" />
+                <div class="product-card__body">
+                  <h3>Monitores, Computadores y Partes electricas</h3>
+                  <p class="product-card__reference">Alta Disponibilidad</p>
+                  <p>Monitores, Computadores, Partes eléctricas.</p>
+                  <div class="product-card__actions">
+                    <a href="#" class="btn btn-outline-primary product-card__action" onclick="abrirPDF('assets/pdf/soon.pdf'); return false;">catálogo</a>
+                    <a href="/monitores/" class="btn btn-warning product-card__action">Buscar repuesto</a>
+                  </div>
+                </div>
+              </div>
+              </article>
+              <article class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500" data-card data-brand="caterpillar" data-category="lubricacion" data-availability="disponible">
+              <div class="product-card">
+                <img src="assets/images/categorias/llantas-otr.webp" alt="LLantas y neumáticos" loading="lazy" />
+                <div class="product-card__body">
+                  <h3>LLantas y neumáticos</h3>
+                  <p class="product-card__reference">Alta Disponibilidad</p>
+                  <p>LLantas y neumáticos para maquinaria pesada.</p>
+                  <div class="product-card__actions">
+                    <a href="#" class="btn btn-outline-primary product-card__action" onclick="abrirPDF('assets/pdf/soon.pdf'); return false;">catálogo</a>
+                    <a href="/llantas/" class="btn btn-warning product-card__action">Buscar repuesto</a>
+                  </div>
+                </div>
+              </div>
+              </article>
+              <article class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500" data-card data-brand="caterpillar" data-category="lubricacion" data-availability="disponible">
+              <div class="product-card">
+                <img src="assets/images/categorias/miscelaneo.webp" alt="Repuestos generales" loading="lazy" />
+                <div class="product-card__body">
+                  <h3>Miscelaneos</h3>
+                  <p class="product-card__reference">Alta Disponibilidad</p>
+                  <p>Turbos, bomba de agua y aceite, fancluth, terminales y manometros.</p>
+                  <div class="product-card__actions">
+                    <a href="#" class="btn btn-outline-primary product-card__action" onclick="abrirPDF('assets/pdf/soon.pdf'); return false;">catálogo</a>
+                    <a href="/miscelaneos/" class="btn btn-warning product-card__action">Buscar repuesto</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
      <!-- Sección de marcas -->
       <section class="brands section" id="distribuciones" aria-labelledby="brands-title">
@@ -582,11 +757,11 @@ import LandingProductCategories from '../components/LandingProductCategories.ast
 
     </div>
 </div>
-        </div>
       </section>
 
       <section class="advisor section" aria-labelledby="advisor-title">
         <div class="container">
+          </div>
           <div class="advisor__card row align-items-center g-5">
             <div class="col-lg-4 text-center" data-aos="fade-right">
               <img class="advisor__image" src="assets/images/julian-montealegre-asesor.webp" alt="Foto de Julian Montealegre" loading="lazy" />
@@ -756,8 +931,8 @@ import LandingProductCategories from '../components/LandingProductCategories.ast
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
-<script is:inline src="/js/main.js?v=20260722"></script>
-<script is:inline src="/js/ux.js?v=20260722"></script>
+<script src="js/main.js?v=20260722"></script>
+<script src="js/ux.js?v=20260722"></script>
 <!-- Modal PDF -->
 <div id="pdfModal" class="pdf-modal" role="dialog" aria-modal="true" aria-label="Visor de brochure PDF">
   <div class="pdf-modal-content">
@@ -766,7 +941,7 @@ import LandingProductCategories from '../components/LandingProductCategories.ast
   </div>
 </div>
 
-<script is:inline src="/js/pdf.js"></script>
+<script src="js/pdf.js"></script>
 
 </body>
 </html>

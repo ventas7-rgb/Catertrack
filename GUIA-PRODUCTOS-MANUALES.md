@@ -10,7 +10,7 @@ Esta guía describe cómo agregar o editar productos y categorías en el catálo
 - **`src/data/productos/<categoria>.js`**: productos de una categoría; por ejemplo, `tren-de-rodaje.js`.
 - **`src/data/productos/index.js`**: reúne los módulos de productos por categoría y exporta el catálogo completo.
 - **`src/data/catalogo.js`**: punto de entrada compatible que reexporta categorías y productos; las páginas y el generador del sitemap lo importan desde aquí.
-- **`src/pages/index.astro`**: portada del sitio. Sus estilos, scripts e imágenes siguen como recursos en `public/`.
+- **`public/index.html`**: portada estática del sitio. Astro la copia junto con sus estilos, scripts e imágenes al generar `dist/`.
 - **`src/pages/[categoria]/index.astro`**, **`src/pages/[categoria]/[subcategoria]/index.astro`** y **`src/pages/[categoria]/[subcategoria]/[slug].astro`**: generan las páginas de categoría, subcategoría y detalle. No se editan para agregar un producto; consumen los datos.
 - **`src/components/ProductGrid.astro`**: renderiza las tarjetas y la carga progresiva tanto en categorías como en subcategorías.
 - **`src/components/MachineSearch.astro`** y **`public/js/machine-filter.js`**: el buscador por máquina/motor dentro de cada listado.
