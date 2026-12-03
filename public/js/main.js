@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.head.appendChild(stylesheet);
 
       loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js')
-        .then(() => loadScript('js/map.js?v=20260831'))
+        .then(() => loadScript('js/map.js?v=20261203'))
         .then(() => window.initCaterTrackMap?.())
         .catch(() => {});
     };
